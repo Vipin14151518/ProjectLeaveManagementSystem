@@ -1,0 +1,131 @@
+﻿@model List<ProjectLeaveManagementSystem.Models.CommanModel.EmployeeModel>
+@{
+    ViewData["Title"] = "Employees";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+<div class="container-xxl">
+
+    <div class="d-flex justify-content-end flex-wrap mt-3">
+        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target=".bs-example-modal-center">Add Employee</button>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Employee List</h5>
+                </div><!-- end card header -->
+
+                <div class="card-body">
+                    <table id="scroll-horizontal-datatable" class="table table-striped w-100 nowrap">
+                        <thead>
+                            <tr>
+                                <th>Sno</th>
+                                <th> Name</th>
+                                <th>Email</th>
+                                <th>Password</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                                <th>DepartmentName</th>
+                                <th>CreatedDate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int sno = 1;
+                            }
+
+                            @foreach (var items in Model)
+                            {
+                                <tr>
+                                    <td>@sno</td>
+                                    <td>@items.Name</td>
+                                    <td>@items.Email</td>
+                                    <td>@items.Password</td>
+                                    <td>@items.Phone</td>
+                                    <td>@items.Address</td>
+                                    <td>@items.Salary</td>
+                                    <td>@items.IsActive</td>
+                                    <td>@items.DepartmentName</td>
+                                    <td>@items.CreatedDate.ToString("dd-MM-yyyy")</td>
+                                    
+                                </tr>
+                                sno++;
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="modal fade bs-example-modal-center" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Employee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-container">
+                    <form asp-action="Employees" asp-controller="Admin" method="post">
+                        <label class="form-label">Department</label>
+
+                        <select class="form-control mb-2" name="DepartmentId">
+                            <option value="">--Select department--</option>
+
+                            @if (ViewBag.DepartmentList != null)
+                            {
+                                @foreach (var items in ViewBag.DepartmentList)
+                                {
+                                    <option value="@items.DepartmentId">@items.DepartmentName</option>
+                                }
+                            }
+
+
+
+
+                        </select>
+
+                        <label class="form-label"> Name</label>
+                        <input class="form-control mb-2" name="Name" type="text" placeholder="Enter full name" />
+
+                        <label class="form-label">Email</label>
+                        <input class="form-control mb-2" name="Email" type="email" placeholder="Enter email" />
+
+
+                        <label class="form-label">Password</label>
+                        <input class="form-control mb-2" name="Password" type="password" placeholder="Enter password" />
+
+
+                        <label class="form-label">Phone</label>
+                        <input class="form-control mb-2" name="Phone" type="number" placeholder="Enter phone" />
+
+                        <label class="form-label">Salary</label>
+                        <input class="form-control mb-2" name="Salary" type="number" placeholder="Enter salary" />
+
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control mb-2" name="Address" placeholder="Enter address"></textarea>
+
+                        <button class="btn btn-sm btn-secondary">Add</button>
+                    </form>
+                </div>
+            </div>
+
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div>
+
+
+

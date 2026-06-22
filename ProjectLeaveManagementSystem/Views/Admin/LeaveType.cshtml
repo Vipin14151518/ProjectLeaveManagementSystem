@@ -1,0 +1,88 @@
+﻿@model List<ProjectLeaveManagementSystem.Models.CommanModel.LeaveTypeModel>
+@{
+    ViewData["Title"] = "LeaveType";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+<div class="container-xxl">
+
+    <div class="d-flex justify-content-end flex-wrap mt-3">
+        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target=".bs-example-modal-center">Add LeaveType</button>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Leave Type</h5>
+                </div><!-- end card header -->
+
+                <div class="card-body">
+                    <table id="scroll-horizontal-datatable" class="table table-striped w-100 nowrap">
+                        <thead>
+                            <tr>
+                                <th>Sno</th>
+                                <th>Leave Type</th>
+                                <th>CreatedDate</th>
+                                <th>Actions</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @{
+                                int sno = 1;
+                            }
+
+                            @foreach (var items in Model)
+                            {
+                                <tr>
+                                    <td>@sno</td>
+                                    <td>@items.LeaveTypeName</td>
+                                    <td>@items.CreatedDate.ToString("dd-MM-yyyy")</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                        <button class="btn btn-sm btn-outline-success">Edit</button>
+                                    </td>
+                                </tr>
+                                sno++;
+                            }
+
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="modal fade bs-example-modal-center" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add LeaveType</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-container">
+                    <form asp-action="LeaveType" asp-controller="Admin" method="post">
+                        <label class="form-label">Leave Type Name</label>
+                        <input class="form-control mb-2" name="LeaveTypeName" type="text" placeholder="Enter department" />
+                        <button class="btn btn-sm btn-secondary">Add</button>
+                    </form>
+                </div>
+            </div>
+
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div>
+
+
+
